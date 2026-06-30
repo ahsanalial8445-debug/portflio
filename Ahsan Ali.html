@@ -1,0 +1,339 @@
+git status<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ahsan - Portfolio</title>
+</head>
+<style>
+    *{
+        padding: 0;
+        margin: 0;
+        box-sizing: border-box;
+    }
+    body{
+        font-family: Arial, Helvetica, sans-serif;
+        overflow-x: hidden; /* Prevent horizontal scrolling */
+    }
+    nav{
+        display: flex;
+        background-color: #1f2937;
+        color: aliceblue;
+        justify-content: space-between;   
+        align-items: center;
+        padding: 20px 40px;
+    }
+    nav h1{
+        margin-left: 0; /* Adjusted for consistency */
+    }
+    nav ul{
+        display: flex;
+        justify-content: space-between;
+        list-style: none;
+        gap: 20px;
+    }
+    nav ul li a {
+        text-decoration: none;
+        color: white;
+    }
+    nav ul li a:hover{
+        color: #57C785;
+    }
+    .hero{
+        height: 100vh;
+        background: linear-gradient(135deg,#2A7B9B,#57C785,#EDDD53);
+        display: grid;
+        text-align: center;
+        place-items: center;
+        padding: 0 20px;
+    }
+    .hero h1{
+        color: white;
+        font-size: 60px;
+        animation: float 2s ease-in-out alternate-reverse infinite; 
+    }
+    .hero p{
+        color: white;
+        margin-top: 10px;
+        font-size: 18px;
+    }
+    .hero button{
+        color: white;
+        background-color: #1f2937;
+        border-radius: 10px;
+        padding: 13px 25px;
+        margin-top: 20px;
+        transition: 0.5s;
+        border: none;
+        cursor: pointer;
+    }
+    .hero button:hover{
+        background-color: white;
+        color: black;
+    }
+
+    .about{
+        display: flex;
+        padding: 60px 20px;
+        align-items: center;
+        justify-content: center;
+        gap: 40px;
+        max-width: 1100px;
+        margin: 0 auto;
+    }
+    .box{
+        height: 250px; 
+        width: 250px;
+        min-width: 250px; /* Prevents shrinking */
+        border-radius: 50%;
+        background-color: whitesmoke;
+        box-shadow: 0 0 15px black;
+        background-image: url(./ahsan\ .jpj.jpeg);
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+    }
+    .me h2{
+        text-align: left;
+    }
+    .me p{
+        margin-top: 10px;
+        text-align: justify;
+    }
+    .me{
+        max-width:500px; 
+    }
+    .skill{
+        padding: 60px 20px;
+        max-width: 1100px;
+        margin: 0 auto;
+    }
+    .skill h2{
+        text-align: center;
+        margin-bottom: 30px;
+    }
+    .skill_grid{
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+    }
+    .skill_card{
+        background-color: #f1f1f1;
+        padding: 40px;
+        border-radius: 20px;
+        text-align: center;
+        transition: 0.5s;
+    }
+    .skill_card:hover{
+        transform: scale(1.05);
+        box-shadow: 0 0 15px gray;
+    }
+    .project{
+        padding: 60px 20px;
+        max-width: 1100px;
+        margin: 0 auto;
+    }
+    .project h2{
+        text-align: center;
+        margin-bottom: 30px;
+    }
+    .projecta{
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+    }
+    .projectb{
+        padding: 40px;
+        background-color:#f1f1f1 ;
+        border-radius: 15px;
+        box-shadow: 0 0 10px gray;
+        transition: 0.5s;
+    }
+    .projectb:hover{
+        transform: translateY(-15px);
+    }
+    .contact{
+        padding: 60px 20px;
+    }
+    .contact h2{
+        text-align: center;
+        margin-bottom: 20px;
+    }
+    .contact form{
+        max-width:500px;
+        margin:auto;
+        display:flex;
+        flex-direction:column;
+        gap:15px;
+    }
+    input, textarea{
+        padding: 12px;
+        border:1px solid gray;
+        border-radius:8px;
+        width: 100%;
+    }
+    input:focus, textarea:focus{
+        outline: none;
+        border: 2px solid #57C785;
+    }
+    form button{
+        padding: 12px;
+        background-color:#2A7B9B;
+        border: 1px solid gray;
+        border-radius: 8px;
+        transition: 0.5s;
+        cursor: pointer;
+        color: white;
+    }
+    form button:hover{
+        transform: scale(1.05) rotate(1deg);
+        background-color:#51BC88 ;
+    }
+
+    .footer{
+        background-color: black;
+    }
+    .footer h3{
+        padding: 23px;
+        color: white;
+        text-align: center;
+    }
+
+    @keyframes float{
+        from{  
+            transform: translateY(0px);
+        }
+        to{
+            transform: translateY(-20px);
+        }
+    }
+
+    /* ===================================================
+       MEDIA QUERIES (RESPONSIVE STYLES)
+       =================================================== */
+
+    /* Tablet and Small Screens (Max-width: 768px) */
+    @media (max-width: 768px) {
+        nav {
+            flex-direction: column;
+            gap: 15px;
+            text-align: center;
+        }
+        .hero h1 {
+            font-size: 40px; /* Smaller font for tablets */
+        }
+        .about {
+            flex-direction: column; /* Stack image and text vertically */
+            text-align: center;
+        }
+        .me h2 {
+            text-align: center;
+        }
+        .skill_grid {
+            grid-template-columns: repeat(2, 1fr); /* 2 columns instead of 3 */
+        }
+        .projecta {
+            grid-template-columns: repeat(2, 1fr); /* 2 columns instead of 3 */
+        }
+    }
+
+    /* Mobile Screens (Max-width: 480px) */
+    @media (max-width: 480px) {
+        .hero h1 {
+            font-size: 32px; /* Even smaller for mobile */
+        }
+        .hero p {
+            font-size: 15px;
+        }
+        .skill_grid {
+            grid-template-columns: 1fr; /* Single column layout */
+        }
+        .projecta {
+            grid-template-columns: 1fr; /* Single column layout */
+        }
+        .box {
+            height: 200px;
+            width: 200px;
+            min-width: 200px;
+        }
+        nav ul {
+            font-size: 14px;
+            gap: 12px;
+        }
+    }
+</style>
+<body>
+    
+    <nav>
+        <h1>Ahsan</h1>
+        <ul>
+            <li><a href="#hero">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skill1">Skills</a></li>
+            <li><a href="#project">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero" id="hero">
+        <div>
+            <h1>Hi, I Am Ahsan</h1>
+            <p>Front-End Developer Learning HTML, CSS & JavaScript</p>
+            <button>Hire me</button>
+        </div>
+    </section>
+
+    <section class="about" id="about">
+        <div class="box"></div>
+        <div class="me">
+            <h2>About Me</h2>
+            <p>I am learning web development and improving my HTML and CSS skills every day. My goal is to become a professional front-end developer.</p>
+        </div>
+    </section>
+
+    <section class="skill" id="skill1">
+        <h2>My Skills</h2>
+        <div class="skill_grid">
+            <div class="skill_card">HTML</div>
+            <div class="skill_card">CSS</div>
+            <div class="skill_card">JavaScript</div>
+            <div class="skill_card">Flexbox</div>
+            <div class="skill_card">Grid</div>
+            <div class="skill_card">Responsive Design</div>
+        </div>
+    </section>
+
+    <section class="project" id="project">
+        <h2>Projects</h2>
+        <div class="projecta">
+            <div class="projectb">
+                <h3>Portfolio</h3>
+                <p>Personal Portfolio Website</p>
+            </div>
+            <div class="projectb">
+                <h3>Landing Page</h3>
+                <p>HTML CSS Calculator UI</p>
+            </div>
+            <div class="projectb">
+                <h3>Calculator</h3>
+                <p>Responsive Landing Page</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact" id="contact">
+        <h2>Contact me</h2>
+        <form>
+            <input type="text" placeholder="Enter Your name...">
+            <input type="email" placeholder="Enter Your Email...">
+            <textarea rows="5" placeholder="Message"></textarea>
+            <button type="submit">Send Message</button>
+        </form>
+    </section>
+
+    <footer class="footer">
+        <h3>© 2026 Ahsan Portfolio</h3>
+    </footer>
+
+</body>
+</html>
